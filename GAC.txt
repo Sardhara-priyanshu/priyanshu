@@ -1,0 +1,645 @@
+GIT EXERCISE COMMANDS - CLEAN FORMAT
+=====================================
+
+Note:
+- Replace file names like f1.txt, f2.txt with your actual file names if different.
+- Replace <repo-link> with your GitHub repository HTTPS URL.
+- Commands are written for Command Prompt / Git Bash style.
+
+------------------------------------------------------------
+Exercise 1: Tracking Files Lifecycle
+------------------------------------------------------------
+
+1) Create and initialize repository
+mkdir ex-1
+cd ex-1
+git init
+
+2) Create a file
+echo "This is line one" > app.txt
+
+3) Check repository status
+git status
+
+4) Stage the file
+git add app.txt
+# OR stage all files
+git add .
+
+5) Commit the file
+git commit -m "Initial commit"
+
+6) Modify the file
+echo "This is change one" >> app.txt
+
+7) View changes before staging
+git diff
+
+8) Stage and commit updated file
+git add app.txt
+git commit -m "Modified app file"
+
+9) Create dev branch
+git branch dev
+
+10) Switch to dev branch
+git checkout dev
+# OR
+git switch dev
+
+11) Make changes in dev branch
+echo "Changes from dev branch" >> app.txt
+git add app.txt
+git commit -m "Changes in dev"
+
+12) Switch back to master/main branch
+git checkout master
+# OR
+git switch master
+
+13) Compare branches
+git diff master dev
+git log master..dev --oneline
+
+
+------------------------------------------------------------
+Exercise 2: Branching and Resolution
+------------------------------------------------------------
+
+1) Initialize repository and create first commit
+mkdir ex-2
+cd ex-2
+git init
+echo "This is f2" > f2.txt
+git add f2.txt
+git commit -m "First commit of exercise 2"
+
+2) Create dev branch
+git branch dev
+
+3) Switch to dev branch
+git checkout dev
+
+4) Make changes in dev branch
+echo "The changes made in dev branch" >> f2.txt
+git add f2.txt
+git commit -m "Changes in dev branch"
+
+5) Switch back to master/main branch
+git checkout master
+
+6) Compare master and dev branch
+git diff master dev
+git log master..dev --oneline
+
+
+------------------------------------------------------------
+Exercise 3: Merge Without Conflict Strategy
+------------------------------------------------------------
+
+1) Initialize repository
+mkdir ex-3
+cd ex-3
+git init
+echo "This is main file" > f3.txt
+git add f3.txt
+git commit -m "Initial commit"
+
+2) Create and switch to dev branch
+git branch dev
+git checkout dev
+
+3) Make changes in dev branch
+echo "Change in dev branch" >> f3.txt
+git add f3.txt
+git commit -m "Commit in dev branch"
+
+4) Switch back to master/main
+git checkout master
+
+5) Merge dev branch into master/main
+git merge dev
+
+
+------------------------------------------------------------
+Exercise 4: Merge Conflict Handling
+------------------------------------------------------------
+
+1) Initialize repository
+git init
+echo "This is file" > f4.txt
+git add f4.txt
+git commit -m "First commit"
+
+2) Create and switch to dev branch
+git branch dev
+git checkout dev
+
+3) Make changes in dev branch
+echo "Change in dev branch" >> f4.txt
+git add f4.txt
+git commit -m "Commit in dev branch"
+
+4) Switch back to master/main
+git checkout master
+
+5) Create conflict by changing same line
+echo "Change in master branch" >> f4.txt
+git add f4.txt
+git commit -m "Commit in master branch"
+
+6) Try to merge dev branch
+git merge dev
+
+7) Open file and resolve conflict manually
+# Edit the file and remove conflict markers:
+# <<<<<<< HEAD
+# =======
+# >>>>>>> dev
+
+8) Mark conflict as resolved
+git add f4.txt
+git commit -m "Resolve merge conflict"
+
+9) Check log / graph
+git log --oneline --graph --all
+
+
+------------------------------------------------------------
+Exercise 5: GitHub Collaboration Workflow
+------------------------------------------------------------
+
+1) Create repository on GitHub
+# GitHub -> New repository -> repository name -> Public -> Create repository
+
+2) Create local project and initialize git
+mkdir ex-5
+cd ex-5
+git init
+
+3) Create file and commit
+echo "This is ex-5" > f5.txt
+git add f5.txt
+git commit -m "Commit f5.txt"
+
+4) Connect local repository to GitHub
+git remote add origin <repo-link>
+
+5) Push code to GitHub
+git branch -M main
+git push -u origin main
+
+6) Clone the repository
+git clone <repo-link> clone-project-5
+cd clone-project-5
+
+7) Create feature branch
+git checkout -b feature-1
+
+8) Make changes and push feature branch
+echo "Changes from feature-1 branch" >> f5.txt
+git add f5.txt
+git commit -m "Commit feature-1 branch"
+git push origin feature-1
+
+9) Create Pull Request on GitHub
+# GitHub -> Compare & pull request -> Create pull request
+
+10) Review and merge Pull Request
+# Open PR -> Review changes -> Merge pull request -> Confirm merge
+
+11) Update local main branch
+git checkout main
+git pull origin main
+
+
+------------------------------------------------------------
+Exercise 6: Undoing Changes and Reverting
+------------------------------------------------------------
+
+1) Initialize repository
+git init
+
+2) Create file and first commit
+echo "Version 1" > f6.txt
+git add f6.txt
+git commit -m "Initial commit"
+
+3) Modify file but do not stage
+echo "Version 2" >> f6.txt
+git status
+
+4) Undo unstaged changes
+git checkout -- f6.txt
+# New command:
+git restore f6.txt
+
+5) Stage file and then unstage it
+echo "Version 2" >> f6.txt
+git add f6.txt
+git reset f6.txt
+# New command:
+git restore --staged f6.txt
+
+6) Commit second version
+git add f6.txt
+git commit -m "Add version 2"
+
+7) Commit third version
+echo "Version 3" >> f6.txt
+git add f6.txt
+git commit -m "Add version 3"
+
+8) Check commit history
+git log --oneline
+
+9) Reset examples
+
+# Soft reset: undo last commit but keep changes staged
+git reset --soft HEAD~1
+
+# Mixed reset: undo last commit and unstage changes
+git reset HEAD~1
+
+# Hard reset: undo last commit and delete changes permanently
+git reset --hard HEAD~1
+
+10) Safe undo using revert
+git log --oneline
+git revert HEAD
+
+11) Recover lost commits using reflog
+git reflog
+git reset --hard <commit-id>
+
+
+------------------------------------------------------------
+Exercise 7: Git Branching and Merging Workflow
+------------------------------------------------------------
+
+1) Create project folder and initialize git
+mkdir ex-7
+cd ex-7
+git init
+
+2) Create file and commit
+echo "This is file" > f7.txt
+git add f7.txt
+git commit -m "Commit first file"
+
+3) Create dev branch
+git branch dev
+
+4) Switch to dev branch
+git checkout dev
+
+5) Make changes in dev branch
+echo "Changes from dev branch" >> f7.txt
+git add f7.txt
+git commit -m "Commit from dev branch"
+
+6) Switch back to master/main
+git checkout master
+
+7) Merge dev branch into master/main
+git merge dev
+
+8) Modify file in master/main
+echo "Changes from master branch" >> f7.txt
+git add f7.txt
+git commit -m "Commit from master branch"
+
+9) Switch to dev branch
+git checkout dev
+
+10) Modify same line differently in dev branch
+echo "Changes differently from dev branch" >> f7.txt
+git add f7.txt
+git commit -m "Commit different changes in dev branch"
+
+11) Try merging dev into master/main
+git checkout master
+git merge dev
+
+12) Resolve conflict manually
+# Open f7.txt and remove conflict markers
+# Keep required content
+
+git add f7.txt
+git commit -m "Resolve conflict"
+
+13) Create feature branch from master/main
+git checkout master
+git branch feature-login
+git checkout feature-login
+
+14) Make incremental commits
+echo "Feature step 1" >> feature.txt
+git add feature.txt
+git commit -m "Step 1"
+
+echo "Feature step 2" >> feature.txt
+git add feature.txt
+git commit -m "Step 2"
+
+15) Add remote repository
+git remote add origin <repo-link>
+
+16) Push feature branch
+git push origin feature-login
+
+17) Switch to dev and update it
+git checkout dev
+git pull origin dev
+
+18) Go back to feature branch
+git checkout feature-login
+
+19) Merge dev into feature branch
+git merge dev
+
+20) Continue development
+git checkout feature-login
+# make changes
+git add .
+git commit -m "Continue feature-login work"
+
+21) Merge feature branch
+git merge feature-login
+
+22) Push updated branch
+git push origin dev
+
+
+------------------------------------------------------------
+Exercise 8: Git Remote Operations and Version Control
+------------------------------------------------------------
+
+Part 1: Local to Remote Basic Setup
+
+1) Create local repository
+mkdir ex-8
+cd ex-8
+git init
+
+2) Add file and commit
+echo "This is ex-8" > f8.txt
+git add f8.txt
+git commit -m "Initial commit from local repo"
+
+3) Create remote repository on GitHub
+# GitHub -> Create new repo
+
+4) Connect local repository to remote
+git remote add origin <repo-link>
+git remote -v
+
+5) Push to remote
+git branch -M main
+git push -u origin main
+
+
+Part 2: Clone, Fetch, Pull, Push
+
+1) Clone repository
+git clone <repo-link> clone-project-8
+cd clone-project-8
+
+2) Fetch remote changes
+git fetch origin
+
+3) Pull updates from remote main
+git pull origin main
+
+4) Push local changes
+git add .
+git commit -m "Commit local changes"
+git push origin main
+
+
+Part 3: Rollback and Undo Changes
+
+1) Identify commits
+git log --oneline
+
+2) Reset to previous commit
+git reset --hard <commit-id>
+
+3) Discard uncommitted changes
+git checkout -- f8.txt
+# OR
+git restore f8.txt
+
+4) Revert pushed commit safely
+git revert <commit-id>
+
+5) Verify rollback
+git log --oneline
+
+
+------------------------------------------------------------
+Exercise 9: Initialize Repository and Track File
+------------------------------------------------------------
+
+1) Create new project and initialize git
+mkdir ex-9
+cd ex-9
+git init
+
+2) Create file
+echo "This is ex-9" > f9.txt
+
+3) Check status
+git status
+
+4) Stage file
+git add f9.txt
+
+5) Commit file
+git commit -m "Commit from f9.txt"
+
+6) Modify file
+echo "This is second line" >> f9.txt
+
+7) View difference
+git diff
+
+8) Stage updated file
+git add f9.txt
+
+9) Commit again
+git commit -m "Commit after update f9.txt"
+
+
+------------------------------------------------------------
+Exercise 10: Branching, Merging, and Branch Cleanup
+------------------------------------------------------------
+
+Part 1: Dev Branch Workflow
+
+1) Initialize repository
+mkdir ex-10
+cd ex-10
+git init
+
+2) Create initial file
+echo "This is ex-10" > f10.txt
+git add f10.txt
+git commit -m "Commit file-1"
+
+3) Create dev branch
+git branch dev
+
+4) Switch to dev branch
+git checkout dev
+# OR
+git switch dev
+
+5) Make changes in dev
+echo "Changes from dev branch" >> f10.txt
+git add f10.txt
+git commit -m "Commit from dev branch"
+
+6) Switch to main/master
+git checkout master
+
+7) Compare branches
+git diff master dev
+
+8) Merge dev into master/main
+git merge dev
+
+9) Push to remote if required
+git remote add origin <repo-link>
+git push -u origin master
+# OR if using main
+git push -u origin main
+
+
+Part 2: Delete Local and Remote Branches
+
+1) Delete remote branch
+git push origin --delete dev
+
+2) Delete local branch
+git branch -d dev
+# Force delete if branch is not merged
+git branch -D dev
+
+3) Check reflog
+git reflog
+
+4) Check remote branches
+git branch -r
+
+5) Clean deleted remote branch references
+git fetch --prune
+
+6) Verify branch list
+git branch
+git branch -r
+git branch -a
+
+
+------------------------------------------------------------
+Exercise 11: Branching, Isolation, and Branch Cleanup
+------------------------------------------------------------
+
+Part 1: Work in Dev Branch
+
+1) Initialize repository
+mkdir ex-11
+cd ex-11
+git init
+
+2) Create initial file
+echo "This is ex-11" > f11.txt
+git add f11.txt
+git commit -m "Commit file-11.txt"
+
+3) Create dev branch
+git branch dev
+
+4) Switch to dev branch
+git checkout dev
+# OR
+git switch dev
+
+5) Make changes in dev branch
+echo "Changes from dev branch" >> f11.txt
+git add f11.txt
+git commit -m "Commit from dev branch"
+
+6) Switch to main/master
+git checkout master
+# Check that dev branch changes are not visible before merge
+
+7) Compare branches
+git diff master dev
+
+8) Merge dev into main/master
+git merge dev
+
+9) Push to remote if required
+git remote add origin <repo-link>
+git push -u origin master
+# OR if using main
+git push -u origin main
+
+
+Part 2: Delete Local and Remote Branches
+
+1) Delete remote branch
+git push origin --delete dev
+
+2) Delete local branch
+git branch -d dev
+# Force delete if required
+git branch -D dev
+
+3) Check reflog
+git reflog
+
+4) Check remote branches
+git branch -r
+
+5) Remove deleted remote references
+git fetch --prune
+
+6) Verify branches
+git branch
+git branch -r
+git branch -a
+
+
+------------------------------------------------------------
+Useful Git Commands
+------------------------------------------------------------
+
+git status                         # Show working tree status
+git add <file>                     # Stage one file
+git add .                          # Stage all changes
+git commit -m "message"            # Commit staged changes
+git log --oneline                  # Show short commit history
+git log --oneline --graph --all    # Show branch graph
+git diff                           # Show unstaged changes
+git diff <branch1> <branch2>       # Compare two branches
+git branch                         # List local branches
+git branch -r                      # List remote branches
+git branch -a                      # List all branches
+git checkout <branch>              # Switch branch
+git checkout -b <branch>           # Create and switch branch
+git switch <branch>                # Switch branch
+git switch -c <branch>             # Create and switch branch
+git merge <branch>                 # Merge branch into current branch
+git remote -v                      # Show remote repository URLs
+git push -u origin <branch>        # Push branch and set upstream
+git pull origin <branch>           # Pull latest changes
+git fetch origin                   # Fetch remote updates
+git fetch --prune                  # Remove stale remote-tracking branches
+git reflog                         # Show HEAD movement history
+git revert <commit-id>             # Safely undo commit by creating new commit
+git reset --soft HEAD~1            # Undo commit, keep staged changes
+git reset HEAD~1                   # Undo commit, keep unstaged changes
+git reset --hard HEAD~1            # Undo commit and delete changes
+
